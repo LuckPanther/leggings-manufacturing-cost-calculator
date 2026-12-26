@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leggings Manufacturing Cost Calculator | LuckPanther</title>
+<meta name="description" content="Estimate leggings production costs, additional order expenses and all-in cost per pair using your own USD figures.">
+<style>
+  :root {color-scheme:light; font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:#202124;background:#f6f7f9;line-height:1.5;}
+  * {box-sizing:border-box}
+  body {margin:0;}
+  .page {width:min(100% - 32px,1120px);margin:0 auto;padding:26px 0 28px;}
+  .project-head {font-size:15px;font-weight:650;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+  .project-head a {font-size:14px;font-weight:500;}
+  a {color:#a9220d;text-underline-offset:3px;}
+  a:focus-visible {outline:2px solid #c92d12;outline-offset:3px;}
+  .project-foot {font-size:13px;color:#5c626a;line-height:1.6;}
+  @media(max-width:520px){.page {width:calc(100% - 24px);padding-top:16px;}}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="project-head"><span>LuckPanther</span><a href="https://github.com/LuckPanther/leggings-manufacturing-cost-calculator">Project repository</a></header>
+<style>
+#lp-leggings-cost-calculator, #lp-leggings-cost-calculator * { box-sizing:border-box; }
+#lp-leggings-cost-calculator { --lp-red:#c92d12; --lp-line:#dedfe2; --lp-ink:#202124; --lp-muted:#5c626a; font-family:inherit; color:var(--lp-ink); background:#fff; border:1px solid var(--lp-line); border-radius:8px; padding:24px; display:block; width:100%; max-width:100%; min-width:0; min-height:0!important; height:auto!important; max-height:none!important; margin:22px 0 30px; overflow-wrap:anywhere; word-break:normal; line-height:1.5; text-align:left; }
+#lp-leggings-cost-calculator [hidden] { display:none!important; }
+#lp-leggings-cost-calculator h1 { font-family:inherit; font-size:clamp(23px,3vw,28px); line-height:1.22; font-weight:650; color:var(--lp-ink); margin:0 0 8px; }
+#lp-leggings-cost-calculator p { margin:0; }
+#lp-leggings-cost-calculator .lp-intro { font-size:15px; color:var(--lp-muted); margin-bottom:20px; }
+#lp-leggings-cost-calculator .lp-columns { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); align-items:start; gap:24px; }
+#lp-leggings-cost-calculator .lp-fields { min-width:0; display:grid; gap:16px; }
+#lp-leggings-cost-calculator fieldset { border:0; margin:0; padding:0; min-width:0; max-width:100%; }
+#lp-leggings-cost-calculator legend { max-width:100%; overflow-wrap:anywhere; white-space:normal; color:var(--lp-ink); font-size:16px; line-height:1.3; font-weight:650; margin:0 0 10px; padding:0; }
+#lp-leggings-cost-calculator .lp-group { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-items:start; }
+#lp-leggings-cost-calculator .lp-field { display:flex; flex-direction:column; gap:6px; min-width:0; }
+#lp-leggings-cost-calculator label { min-width:0; max-width:100%; overflow-wrap:anywhere; white-space:normal; font-family:inherit; font-size:13px; font-weight:600; color:var(--lp-ink); line-height:1.35; display:block; margin:0; }
+#lp-leggings-cost-calculator input[type=number] { width:100%; max-width:100%; min-width:0; padding:9px 10px; height:43px; font-family:inherit; font-size:16px; font-weight:400; color:var(--lp-ink); border:1px solid #bfc2c7; border-radius:5px; background:#fff; box-shadow:none; text-align:left; margin:0; }
+#lp-leggings-cost-calculator input::placeholder { color:#737982; opacity:1; }
+#lp-leggings-cost-calculator input:focus-visible, #lp-leggings-cost-calculator button:focus-visible { outline:2px solid #d5452b; outline-offset:2px; }
+#lp-leggings-cost-calculator input[aria-invalid=true] { border-color:#a82414; background:#fff8f6; }
+#lp-leggings-cost-calculator .lp-modes { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 12px; }
+#lp-leggings-cost-calculator .lp-modes label { position:relative; display:flex; flex:1 1 140px; gap:8px; align-items:center; border:1px solid #c8cbd0; border-radius:5px; padding:9px 10px; cursor:pointer; background:#fff; }
+#lp-leggings-cost-calculator .lp-modes label:has(input:checked) { background:#fff4f0; border-color:var(--lp-red); }
+#lp-leggings-cost-calculator input[type=radio] { accent-color:var(--lp-red); margin:0; flex:none; width:16px; height:16px; }
+#lp-leggings-cost-calculator .lp-note { color:var(--lp-muted); font-size:12px; line-height:1.45; margin:8px 0 0; }
+#lp-leggings-cost-calculator .lp-divider { border-top:1px solid var(--lp-line); padding-top:15px; }
+#lp-leggings-cost-calculator .lp-actions { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:0 0 20px; }
+#lp-leggings-cost-calculator button { display:inline-flex; justify-content:center; align-items:center; width:auto; min-width:0; max-width:100%; text-align:center; overflow-wrap:anywhere; border:1px solid var(--lp-red); border-radius:5px; background:var(--lp-red); color:#fff; line-height:1.4; font-family:inherit; font-size:13px; font-weight:600; padding:10px 13px; min-height:42px; cursor:pointer; box-shadow:none; text-transform:none; letter-spacing:0; white-space:normal; margin:0; }
+#lp-leggings-cost-calculator button:hover { background:#a9220d; }
+#lp-leggings-cost-calculator .lp-reset { border-color:#bfc2c7; color:var(--lp-ink); background:#fff; }
+#lp-leggings-cost-calculator .lp-reset:hover { background:#f3f4f5; }
+#lp-leggings-cost-calculator .lp-summary { min-width:0; padding:19px; border:1px solid #e2e3e5; background:#f7f8f9; border-radius:6px; }
+#lp-leggings-cost-calculator .lp-summary h3 { margin:0 0 16px; font-family:inherit; color:var(--lp-ink); font-size:17px; line-height:1.3; font-weight:650; }
+#lp-leggings-cost-calculator dl { display:flex; flex-direction:column; margin:0; gap:0; }
+#lp-leggings-cost-calculator .lp-result { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; align-items:baseline; padding:9px 0; border-bottom:1px solid #d9dbde; margin:0; }
+#lp-leggings-cost-calculator dt { min-width:0; max-width:100%; overflow-wrap:anywhere; margin:0; font-weight:400; font-size:13px; color:var(--lp-muted); }
+#lp-leggings-cost-calculator dd { min-width:0; max-width:100%; margin:0; font-weight:650; font-size:15px; color:var(--lp-ink); overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+#lp-leggings-cost-calculator .lp-highlight { display:block; margin-top:14px; padding:15px 12px; border:1px solid #e3b8ad; border-radius:5px; background:#fff4f0; }
+#lp-leggings-cost-calculator .lp-highlight dt { color:var(--lp-ink); }
+#lp-leggings-cost-calculator .lp-highlight dd { font-size:clamp(23px,3.5vw,29px); color:#a9220d; margin-top:2px; line-height:1.3; }
+#lp-leggings-cost-calculator .lp-unit { border:0; padding-top:14px; padding-bottom:2px; }
+#lp-leggings-cost-calculator .lp-unit dd { font-size:20px; }
+#lp-leggings-cost-calculator .lp-status { color:var(--lp-muted); font-size:12px; margin-top:13px; line-height:1.45; }
+#lp-leggings-cost-calculator .lp-status.is-error { color:#a82414; font-weight:600; }
+#lp-leggings-cost-calculator .lp-disclaimer { border-top:1px solid var(--lp-line); padding-top:13px; margin-top:20px; font-size:12px; color:var(--lp-muted); }
+/* Layout sizing */
+#lp-leggings-cost-calculator .lp-columns,
+#lp-leggings-cost-calculator .lp-fields,
+#lp-leggings-cost-calculator .lp-group,
+#lp-leggings-cost-calculator .lp-field,
+#lp-leggings-cost-calculator .lp-modes,
+#lp-leggings-cost-calculator .lp-actions,
+#lp-leggings-cost-calculator .lp-summary,
+#lp-leggings-cost-calculator [data-panel] { min-width:0; max-width:100%; }
+@media (max-width:1020px) {
+  #lp-leggings-cost-calculator .lp-columns { grid-template-columns:minmax(0,1fr); gap:17px; align-items:start; }
+}
+@media (max-width:767px) {
+  #lp-leggings-cost-calculator {
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    padding:16px;
+    margin:16px 0 20px;
+  }
+  #lp-leggings-cost-calculator .lp-columns { gap:12px; }
+  #lp-leggings-cost-calculator .lp-fields { gap:13px; }
+  #lp-leggings-cost-calculator .lp-summary { padding:15px; }
+  #lp-leggings-cost-calculator .lp-actions { gap:8px; margin-bottom:16px; }
+  #lp-leggings-cost-calculator .lp-actions button { flex:1 1 140px; min-width:0; }
+  #lp-leggings-cost-calculator .lp-modes label { min-width:0; }
+  #lp-leggings-cost-calculator .lp-disclaimer { margin-top:16px; padding-top:12px; }
+
+}
+@media (max-width:480px) {
+  #lp-leggings-cost-calculator .lp-group { grid-template-columns:minmax(0,1fr); }
+}
+</style>
+<section id="lp-leggings-cost-calculator" aria-labelledby="lp-leg-cost-title">
+  <h1 id="lp-leg-cost-title">Leggings Manufacturing Cost Calculator</h1>
+  <p class="lp-intro">Enter your order quantity and estimated costs in USD to compare the production cost with your total order budget.</p>
+  <div class="lp-actions">
+    <button type="button" data-action="example">Try an illustrative example</button>
+    <button type="button" class="lp-reset" data-action="reset">Clear inputs</button>
+  </div>
+  <div class="lp-columns">
+    <div class="lp-fields">
+      <fieldset>
+        <legend>Order details</legend>
+        <div class="lp-field">
+          <label for="lp-leg-qty">Order quantity (pairs)</label>
+          <input id="lp-leg-qty" data-cost="qty" type="number" min="1" max="1000000" step="1" inputmode="numeric" placeholder="e.g. 500">
+        </div>
+      </fieldset>
+      <fieldset class="lp-divider">
+        <legend>Production cost per pair (USD)</legend>
+        <div class="lp-modes">
+          <label><input type="radio" name="lp-leg-mode" value="quote" checked> Factory unit quote</label>
+          <label><input type="radio" name="lp-leg-mode" value="itemized"> Itemized costs</label>
+        </div>
+        <div data-panel="quote">
+          <div class="lp-field">
+            <label for="lp-leg-quote">Quoted price per pair</label>
+            <input id="lp-leg-quote" data-cost="quote" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="0.00">
+          </div>
+          <p class="lp-note">Use your supplier's per-pair quote. Do not add costs already included in it.</p>
+        </div>
+        <div data-panel="itemized" hidden>
+          <div class="lp-group">
+            <div class="lp-field"><label for="lp-leg-fabric">Fabric</label><input id="lp-leg-fabric" data-cost="fabric" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+            <div class="lp-field"><label for="lp-leg-labor">Labor / sewing</label><input id="lp-leg-labor" data-cost="labor" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+            <div class="lp-field"><label for="lp-leg-trims">Trims and labels</label><input id="lp-leg-trims" data-cost="trims" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+            <div class="lp-field"><label for="lp-leg-print">Printing / branding</label><input id="lp-leg-print" data-cost="print" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+            <div class="lp-field"><label for="lp-leg-pack">Packaging</label><input id="lp-leg-pack" data-cost="pack" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+            <div class="lp-field"><label for="lp-leg-other-unit">Overhead / other unit costs</label><input id="lp-leg-other-unit" data-cost="otherUnit" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+          </div>
+          <p class="lp-note">Enter each cost once, per pair. Include supplier margin if it is not already included in your estimates.</p>
+        </div>
+      </fieldset>
+      <fieldset class="lp-divider">
+        <legend>Additional costs for the whole order (USD)</legend>
+        <div class="lp-group">
+          <div class="lp-field"><label for="lp-leg-dev">Sampling / pattern / setup</label><input id="lp-leg-dev" data-cost="development" type="number" min="0" max="100000000" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+          <div class="lp-field"><label for="lp-leg-qc">QC / inspection fees</label><input id="lp-leg-qc" data-cost="qc" type="number" min="0" max="100000000" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+          <div class="lp-field"><label for="lp-leg-freight">Freight / insurance</label><input id="lp-leg-freight" data-cost="freight" type="number" min="0" max="100000000" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+          <div class="lp-field"><label for="lp-leg-duty">Import duties / taxes</label><input id="lp-leg-duty" data-cost="duty" type="number" min="0" max="100000000" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+          <div class="lp-field"><label for="lp-leg-extra">Other order-level charges</label><input id="lp-leg-extra" data-cost="extra" type="number" min="0" max="100000000" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+        </div>
+        <p class="lp-note">Optional. Use total order amounts, not per-pair costs. Skip anything included in the factory quote.</p>
+      </fieldset>
+    </div>
+    <aside class="lp-summary" aria-label="Estimated order cost">
+      <h3>Estimated order cost (USD)</h3>
+      <dl aria-live="polite" aria-atomic="true">
+        <div class="lp-result"><dt>Production cost per pair</dt><dd data-result="unit">&mdash;</dd></div>
+        <div class="lp-result"><dt>Production subtotal</dt><dd data-result="production">&mdash;</dd></div>
+        <div class="lp-result"><dt>Additional order costs</dt><dd data-result="additional">&mdash;</dd></div>
+        <div class="lp-highlight"><dt>Total estimated order budget</dt><dd data-result="total">&mdash;</dd></div>
+        <div class="lp-result lp-unit"><dt>Estimated all-in cost per pair</dt><dd data-result="allIn">&mdash;</dd></div>
+      </dl>
+      <p class="lp-status" data-status role="status">Enter the order quantity and either a unit quote or itemized costs.</p>
+    </aside>
+  </div>
+  <p class="lp-disclaimer">Budget estimate only, not a LuckPanther quotation. Blank optional costs are treated as zero. Enter your own duties, taxes and other charges; no rates are assumed. The calculator does not submit your entries.</p>
+  <noscript><p class="lp-note">Enable JavaScript to calculate your estimate. Formula: (quantity × production cost per pair) + additional order costs.</p></noscript>
+</section>
+<script>
+(function () {
+  'use strict';
+  function init() {
+    var root = document.getElementById('lp-leggings-cost-calculator');
+    if (!root || root.dataset.ready === 'true') return;
+    root.dataset.ready = 'true';
+    var fields = {};
+    root.querySelectorAll('[data-cost]').forEach(function (el) { fields[el.dataset.cost] = el; });
+    var unitKeys = ['fabric','labor','trims','print','pack','otherUnit'];
+    var orderKeys = ['development','qc','freight','duty','extra'];
+    var formatter = new Intl.NumberFormat('en-US', { style:'currency', currency:'USD', minimumFractionDigits:2, maximumFractionDigits:2 });
+    var status = root.querySelector('[data-status]');
+    var isExample = false;
+    function mode() { return root.querySelector('input[name="lp-leg-mode"]:checked').value; }
+    function money(cents) { return formatter.format(cents / 100); }
+    function setResult(key, value) { root.querySelector('[data-result="' + key + '"]').textContent = value; }
+    function setStatus(msg, error) { status.textContent = msg; status.classList.toggle('is-error', !!error); }
+    function clearResults() { ['unit','production','additional','total','allIn'].forEach(function (key) { setResult(key, '\u2014'); }); }
+    function calculate() {
+      var currentMode = mode();
+      root.querySelector('[data-panel="quote"]').hidden = currentMode !== 'quote';
+      root.querySelector('[data-panel="itemized"]').hidden = currentMode !== 'itemized';
+      Object.keys(fields).forEach(function (name) { fields[name].removeAttribute('aria-invalid'); });
+      var active = ['qty'].concat(currentMode === 'quote' ? ['quote'] : unitKeys, orderKeys);
+      var invalid = active.filter(function (key) {
+        var field = fields[key];
+        var v = field.valueAsNumber;
+        var problem = !field.validity.valid || (field.value !== '' && !Number.isFinite(v));
+        if (problem) field.setAttribute('aria-invalid','true');
+        return problem;
+      });
+      if (invalid.length) { clearResults(); setStatus('Use a whole order quantity of 1 or more and valid non-negative USD amounts (up to two decimal places).', true); return; }
+      var qty = fields.qty.valueAsNumber;
+      var hasCost = currentMode === 'quote' ? fields.quote.value !== '' : unitKeys.some(function (key) { return fields[key].value !== ''; });
+      if (!Number.isInteger(qty) || qty < 1 || !hasCost) {
+        clearResults(); setStatus('Enter the order quantity and either a unit quote or itemized costs.', false); return;
+      }
+      function cents(key) { return fields[key].value === '' ? 0 : Math.round(fields[key].valueAsNumber * 100); }
+      function sum(keys) { return keys.reduce(function (total,key) { return total + cents(key); },0); }
+      var unit = currentMode === 'quote' ? cents('quote') : sum(unitKeys);
+      var production = qty * unit;
+      var additional = sum(orderKeys);
+      var total = production + additional;
+      if (!Number.isSafeInteger(total)) { clearResults(); setStatus('The estimate is too large. Check your inputs.',true); return; }
+      setResult('unit',money(unit)); setResult('production',money(production)); setResult('additional',money(additional));
+      setResult('total',money(total)); setResult('allIn',money(Math.round(total / qty)));
+      setStatus(isExample ? 'Illustrative example amounts may remain. Replace them with your own estimates; these are not actual factory prices.' : 'Calculated from your inputs. Blank optional costs are treated as zero.',false);
+    }
+    root.addEventListener('input', function (event) { if (event.target.matches('input')) { calculate(); } });
+    root.addEventListener('change', function (event) { if (event.target.matches('input')) { calculate(); } });
+    root.querySelector('[data-action="example"]').addEventListener('click',function () {
+      var sample = { qty:500, quote:8, fabric:4, labor:2.25, trims:0.65, print:0.35, pack:0.25, otherUnit:0.50, development:150, qc:120, freight:350, duty:0, extra:0 };
+      Object.keys(fields).forEach(function (key) { fields[key].value = sample[key]; });
+      root.querySelector('input[name="lp-leg-mode"][value="itemized"]').checked = true;
+      isExample = true; calculate();
+    });
+    root.querySelector('[data-action="reset"]').addEventListener('click',function () {
+      Object.keys(fields).forEach(function (key) { fields[key].value = ''; });
+      root.querySelector('input[name="lp-leg-mode"][value="quote"]').checked = true;
+      isExample = false; calculate(); fields.qty.focus();
+    });
+    calculate();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
+}());
+</script>
+<footer class="project-foot">For a detailed explanation of cost factors and budgeting, see the <a href="https://luckpanther.com/leggings-manufacturing-cost/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=leggings_cost_calculator">leggings manufacturing cost guide</a>.</footer>
+</main>
+</body>
+</html>
