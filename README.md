@@ -2,6 +2,8 @@
 
 A browser-based calculator developed by LuckPanther to help apparel brands estimate production costs and total order budgets before placing a manufacturing order.
 
+**[Try the Live Calculator](https://luckpanther.github.io/leggings-manufacturing-cost-calculator/)**
+
 ## Features
 
 - Factory unit quote and itemized cost modes
